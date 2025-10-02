@@ -1,0 +1,34 @@
+# Fila 1: G/G/1 (1 servidor, capacidade infinita)
+# Fila 2: G/G/2/5 (2 servidores, capacidade 5)
+# Fila 3: G/G/2/10 (2 servidores, capacidade 10)
+# Primeira chegada no tempo 2.0
+queues:
+  "1":
+    servers: 1
+    capacity: 999999
+    service: { a: 1.0, b: 2.0 }
+    arrival: { a: 2.0, b: 4.0, first: 2.0 }
+
+  "2":
+    servers: 2
+    capacity: 5
+    service: { a: 4.0, b: 6.0 }
+
+  "3":
+    servers: 2
+    capacity: 10
+    service: { a: 5.0, b: 15.0 }
+
+routing:
+  "1":
+    - { to: "2", p: 0.8 }
+    - { to: "3", p: 0.2 }
+
+  "2":
+    - { to: "EXIT", p: 0.2 }
+    - { to: "2", p: 0.5 }
+    - { to: "1", p: 0.3 }
+
+  "3":
+    - { to: "EXIT", p: 0.3 }
+    - { to: "2", p: 0.7 }
